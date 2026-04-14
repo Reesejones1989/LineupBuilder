@@ -1,0 +1,301 @@
+/* 🔥 App Layout */
+.app {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.player-on-field {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: #1f2937;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.player-on-field:hover {
+  background: #ef4444;
+}
+/* 🔝 NAVBAR */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #1f2937;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  color: #cbd5f5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav a:hover {
+  color: #38bdf8;
+}
+
+/* 📄 PAGE CONTENT */
+.page {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 🧾 FORM */
+form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  color: white;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+/* 🔘 BUTTON */
+button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #38bdf8;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+/* 🧍 ROSTER */
+.roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+/* 🧩 PLAYER CARD */
+.roster div {
+  background: #111827;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #1f2937;
+  cursor: grab;
+  transition: 0.2s;
+}
+
+.roster div:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+}
+
+/* 🟩 FIELD */
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 500px;
+  margin: 0 auto;
+  border-radius: 16px;
+
+  /* 🏈 football field look */
+  background: repeating-linear-gradient(
+    to bottom,
+    #166534,
+    #166534 40px,
+    #14532d 40px,
+    #14532d 80px
+  );
+
+  border: 3px solid white;
+  overflow: hidden;
+}
+
+/* ⬜ position square */
+.position-square {
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 3px;
+  cursor: grab;
+}
+
+/* label */
+.label {
+  font-size: 10px;
+  color: white;
+  margin-top: 4px;
+}
+
+/* player on field */
+.player-on-field {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* hidden positions (kept for hook stability) */
+.hidden-slot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 📍 POSITION SLOT */
+.slot {
+  min-height: 80px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px dashed #4ade80;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.slot:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.square {
+  width: 70px;
+  height: 70px;
+  background: white;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.top {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  color: #020617;
+}
+
+.bottom {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: red;
+}
+
+.player-name {
+  font-size: 14px;
+  cursor: pointer;
+  color:#020617
+}
+
+.center-square {
+  width: 60px;
+  height: 60px;
+  background: gray;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 2px;
+}
+
+/* 🏷 POSITION LABEL */
+.slot h4 {
+  font-size: 12px;
+  color: #bbf7d0;
+  margin: 0;
+}
+
+/* 🎮 MODE BUTTONS */
+button + button {
+  margin-left: 10px;
+}
+@media print {
+  .no-print {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .field {
+    border: 2px solid black;
+  }
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.roster-card {
+  background: #1f2937;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.roster-card button {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+  .field {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
