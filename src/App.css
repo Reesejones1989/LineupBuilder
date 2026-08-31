@@ -5,18 +5,7 @@
   color: #e5e7eb;
   font-family: system-ui, -apple-system, sans-serif;
 }
-.player-on-field {
-  margin-top: 6px;
-  padding: 4px 8px;
-  background: #1f2937;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 12px;
-}
 
-.player-on-field:hover {
-  background: #ef4444;
-}
 /* 🔝 NAVBAR */
 .nav {
   display: flex;
@@ -101,6 +90,64 @@ button:hover {
   background: #0ea5e9;
 }
 
+button:active {
+  transform: translateY(1px);
+}
+
+/* 🎮 CONTROLS BAR (Lineup Builder page) */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mode-buttons,
+.io-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-buttons button {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+.mode-buttons button:hover {
+  background: #334155;
+}
+
+.mode-buttons button.active {
+  background: #38bdf8;
+  color: #020617;
+}
+
+.load-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.load-label:hover {
+  background: #0ea5e9;
+}
+
+.dnd-hint {
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0 0 16px;
+}
+
 /* 🧍 ROSTER */
 .roster {
   display: flex;
@@ -108,21 +155,84 @@ button:hover {
   gap: 12px;
   justify-content: center;
   margin-bottom: 30px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 2px dashed transparent;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-/* 🧩 PLAYER CARD */
-.roster div {
+.roster.roster-over {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: #ef4444;
+}
+
+.roster-empty {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* 🧩 ROSTER PLAYER CARD */
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   background: #111827;
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid #1f2937;
   cursor: grab;
-  transition: 0.2s;
+  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  touch-action: none;
 }
 
-.roster div:hover {
+.player-card:hover {
   transform: translateY(-2px);
   border-color: #38bdf8;
+}
+
+.player-card:active {
+  cursor: grabbing;
+}
+
+.player-card.dragging {
+  opacity: 0.35;
+  border-color: #38bdf8;
+}
+
+.player-card-info {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #e5e7eb;
+}
+
+.player-number {
+  font-size: 12px;
+  color: #38bdf8;
+}
+
+.player-position {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.remove-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1f2937;
+  color: #f87171;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.remove-chip:hover {
+  background: #ef4444;
+  color: white;
 }
 
 /* 🟩 FIELD */
@@ -145,32 +255,6 @@ button:hover {
 
   border: 3px solid white;
   overflow: hidden;
-}
-
-/* ⬜ position square */
-.position-square {
-  width: 18px;
-  height: 18px;
-  background: white;
-  border-radius: 3px;
-  cursor: grab;
-}
-
-/* label */
-.label {
-  font-size: 10px;
-  color: white;
-  margin-top: 4px;
-}
-
-/* player on field */
-.player-on-field {
-  margin-top: 6px;
-  padding: 4px 8px;
-  background: rgba(0,0,0,0.6);
-  border-radius: 6px;
-  font-size: 12px;
-  cursor: pointer;
 }
 
 /* hidden positions (kept for hook stability) */
@@ -196,6 +280,12 @@ button:hover {
 
 .slot:hover {
   background: rgba(0, 0, 0, 0.55);
+}
+
+.slot.slot-over {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  transform: scale(1.06);
 }
 
 .square {
@@ -227,22 +317,59 @@ button:hover {
   color: red;
 }
 
-.player-name {
-  font-size: 14px;
-  cursor: pointer;
-  color:#020617
+.assign-btn {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+  color: #020617;
+  font-size: 18px;
+  font-weight: 700;
 }
 
-.center-square {
-  width: 60px;
-  height: 60px;
-  background: gray;
+.assign-btn:hover {
+  background: #e2e8f0;
+}
+
+/* player chip inside a filled slot */
+.field-player-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: white;
-  font-weight: bold;
-  border-radius: 2px;
+}
+
+.field-player {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  color: #020617;
+  cursor: grab;
+  padding: 2px 4px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field-player:active {
+  cursor: grabbing;
+}
+
+.field-player.dragging {
+  opacity: 0.35;
+}
+
+.field-player-wrap .remove-chip {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  padding: 0 5px;
+  font-size: 11px;
+  background: #1f2937;
+  color: #f87171;
 }
 
 /* 🏷 POSITION LABEL */
@@ -252,10 +379,65 @@ button:hover {
   margin: 0;
 }
 
+/* 🎈 DRAG OVERLAY */
+.drag-overlay-card {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  cursor: grabbing;
+}
+
+/* 🧠 PLAYER SELECTOR MODAL */
+.player-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  padding: 20px;
+  width: min(320px, 90%);
+  max-height: 70%;
+  overflow-y: auto;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.player-modal h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #38bdf8;
+}
+
+.player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.player-list button {
+  width: 100%;
+  text-align: left;
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+.player-list button:hover {
+  background: #334155;
+}
+
 /* 🎮 MODE BUTTONS */
 button + button {
-  margin-left: 10px;
+  margin-left: 0;
 }
+
 @media print {
   .no-print {
     display: none;
@@ -288,6 +470,11 @@ button + button {
   font-size: 12px;
 }
 
+/* touch-action for draggable elements */
+.draggable-touch {
+  touch-action: none;
+}
+
 /* 📱 RESPONSIVE */
 @media (max-width: 768px) {
   .field {
@@ -298,4 +485,117 @@ button + button {
     flex-direction: column;
     gap: 10px;
   }
+
+  .controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* =========================
+   🏟️ FOOTBALL FIELD MARKINGS
+========================= */
+.field-markings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* end zones */
+.end-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10%;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.55),
+    rgba(15, 23, 42, 0.35)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.end-zone-top {
+  top: 0;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.9);
+}
+
+.end-zone-bottom {
+  bottom: 0;
+  border-top: 3px solid rgba(255, 255, 255, 0.9);
+}
+
+.end-zone span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.end-zone-top span {
+  transform: rotate(180deg);
+}
+
+/* yard lines */
+.yard-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.yard-line.goal-line {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* yard numbers */
+.yard-number {
+  position: absolute;
+  top: -6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: system-ui, sans-serif;
+}
+
+.yard-number-left {
+  left: 4%;
+}
+
+.yard-number-right {
+  right: 4%;
+}
+
+/* hash marks (inbound lines) */
+.hash-mark {
+  position: absolute;
+  top: -1px;
+  width: 10px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hash-mark-left {
+  left: 22%;
+}
+
+.hash-mark-right {
+  right: 22%;
+}
+
+/* midfield logo */
+.midfield-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  opacity: 0.22;
+  filter: grayscale(1) brightness(2);
 }

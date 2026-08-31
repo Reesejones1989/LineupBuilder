@@ -11,3 +11,5 @@ export const DEFENSE: Position[] = [
   "Saf1",
   "Saf2"
 ];
+
+export const ALL_POSITIONS: Position[] = [...OFFENSE, ...DEFENSE];
